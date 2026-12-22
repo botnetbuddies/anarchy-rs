@@ -22,7 +22,7 @@ jobs:
             target: x86_64-unknown-linux-musl
             bin: anarchy-rs
             format: tar.gz
-          - os: macos-latest
+          - os: macos-15
             target: aarch64-apple-darwin
             bin: anarchy-rs
             format: tar.gz
