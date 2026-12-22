@@ -104,7 +104,15 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          cd "${{ steps.package.outputs.archive }}"
+          VERSION="${GITHUB_REF_NAME#v}"
+          ARCHIVE="anarchy-rs-${VERSION}-${{ matrix.target }}"
+          TMP="$(mktemp -d)"
+          if [ "${{ matrix.format }}" = "zip" ]; then
+            7z x -y -o"$TMP" "$ARCHIVE.zip" > /dev/null
+          else
+            tar -xzf "$ARCHIVE.tar.gz" -C "$TMP"
+          fi
+          cd "$TMP/$ARCHIVE"
           "./${{ matrix.bin }}" anna key | grep -qx anna
           "./${{ matrix.bin }}" --country france -a | grep -qx michel
           "./${{ matrix.bin }}" --list-formats | grep -q firstlast
